@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Light theme (default) ── */
+:root {
+  --bg:        #F5F3FF;
+  --bg2:       #FFFFFF;
+  --border:    #E5E7EB;
+  --text:      #111827;
+  --text2:     #6B7280;
+  --text3:     #9CA3AF;
+  --primary:   #7C3AED;
+  --primary-h: #6D28D9;
+}
+
+/* ── Dark theme ── */
+.dark {
+  --bg:        #030712;
+  --bg2:       #111827;
+  --border:    #1F2937;
+  --text:      #F9FAFB;
+  --text2:     #9CA3AF;
+  --text3:     #6B7280;
+  --primary:   #7C3AED;
+  --primary-h: #8B5CF6;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.card {
+  background-color: var(--bg2);
+  border: 1px solid var(--border);
+  @apply rounded-2xl p-5;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  @apply text-white font-semibold px-4 py-2 rounded-xl transition-all;
+}
+.btn-primary:hover { background-color: var(--primary-h); }
+
+.btn-secondary {
+  background-color: var(--border);
+  color: var(--text);
+  @apply font-semibold px-4 py-2 rounded-xl transition-all;
+}
+.btn-secondary:hover { filter: brightness(0.9); }
+
+.input {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  @apply rounded-xl px-3 py-2 w-full focus:outline-none transition-all;
+}
+.input:focus { border-color: var(--primary); }
+
+.badge {
+  @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+}
+
+.sidebar {
+  background-color: var(--bg2);
+  border-right: 1px solid var(--border);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.th { color: var(--text2); }
+.td-muted { color: var(--text3); }
+
+/* Custom pill selector */
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.pill {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ── Custom DatePicker / TimePicker ── */
+.dp-header {
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+}
+.dp-nav-btn {
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.dp-nav-btn:hover { background: rgba(255,255,255,0.2); }
+
+.dp-day {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s;
+  cursor: pointer;
+}
+.dp-day:hover {
+  background-color: rgba(124,58,237,0.15) !important;
+  color: var(--primary) !important;
+}
+
+.tp-cell {
+  padding: 0.3rem 0;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.12s;
+  cursor: pointer;
+}
+.tp-cell:hover {
+  background-color: rgba(124,58,237,0.15) !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+/* Shake animation for PIN wrong entry */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60%  { transform: translateX(-8px); }
+  40%,80%  { transform: translateX(8px); }
+}
+.animate-shake { animation: shake 0.5s ease; }
